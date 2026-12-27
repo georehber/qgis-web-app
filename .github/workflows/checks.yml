@@ -1,0 +1,55 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  unit:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: pytest -q tests/test_core.py
+      - run: sh tests/js_check.sh
+
+  qgis:
+    name: QGIS ${{ matrix.qgis }} on Linux
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        qgis: ["3.34", "3.44", "4.4"]
+    container:
+      image: qgis/qgis:${{ matrix.qgis }}
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: qgis-web-app
+      - uses: actions/checkout@v4
+        with:
+          repository: georehber/qgis-turkey-population
+          path: qgis-turkey-population
+      - run: python3 qgis-web-app/tests/plugin_load.py
+      - run: python3 qgis-web-app/tests/qgis_reader.py
+      - run: python3 qgis-web-app/tests/save_test.py
+      - run: python3 qgis-web-app/tests/publish_test.py
+
+  qt6:
+    name: PyQGIS 4 checker
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/qgis/pyqgis4-checker:main-ubuntu
+      options: --user root
+    steps:
+      - uses: actions/checkout@v4
+      - run: pyqt5_to_pyqt6.py --dry_run --logfile pyqt6_checker.log georehber_web_app
+      - if: always()
+        run: cat pyqt6_checker.log || true
