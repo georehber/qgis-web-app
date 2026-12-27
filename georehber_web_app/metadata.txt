@@ -1,0 +1,21 @@
+[general]
+name=GeoRehber Web App
+qgisMinimumVersion=3.34
+qgisMaximumVersion=4.99
+description=Build multi-page web sites and map apps from the maps of a QGIS project by dragging widgets, and publish them to GitHub Pages.
+about=Opens an editor in the browser that reads the map themes, layers, colours, labels and attributes of the open QGIS project. Maps, charts, tables, lists, filters, directions, image slides, embedded pages and texts are placed by dragging, with separate layouts for desktop, tablet and phone. Apps can have several pages, a menu, a header and a footer. Thirteen templates are included; one of them opens a complete travel site with its own sample data. Pop-ups and widgets can be edited visually or as code. The app is saved as a .geoapp file in a folder you choose. It can be published to GitHub Pages with your own GitHub account (a personal access token is asked once and kept in the encrypted QGIS authentication database) or saved as a ZIP. The QGIS project is not changed and the editor is only reachable from this computer. Basemaps and road data come from OpenFreeMap and need an internet connection. The editor and the published pages are available in English and Turkish; the sample travel site is in Turkish. No extra Python packages are needed.
+    Tarayıcıda bir düzenleme ekranı açar; açık QGIS projesindeki harita temalarını, katmanları, renkleri, etiketleri ve öznitelikleri okur. Harita, grafik, tablo, liste, filtre, yol tarifi, görsel slaytı, gömülü sayfa ve metinler sürüklenerek bilgisayar, tablet ve telefon için ayrı ayrı yerleştirilir. Uygulamada birden çok sayfa, menü, üst ve alt bölüm olabilir. On üç şablon vardır, biri kendi örnek verisiyle dolu bir gezi sitesi açar. Pop-up ve widget'lar görsel olarak ya da kodla düzenlenir. Uygulama seçilen klasöre .geoapp dosyası olarak kaydedilir. Kendi GitHub hesabınızla GitHub Pages'te yayınlanır (erişim anahtarı bir kez istenir, QGIS'in şifreli deposunda durur) ya da ZIP olarak indirilir. Düzenleme ekranı Türkçe ve İngilizcedir. QGIS projesi değiştirilmez, düzenleme ekranı yalnızca bu bilgisayardan açılır. Altlık haritalar ve yol verisi OpenFreeMap'ten gelir, internet ister. Ek Python paketi gerekmez.
+version=1.0.2
+author=Mehmet Ali Yanmaz (GeoRehber)
+email=georehber01@gmail.com
+homepage=https://georehber.com/qgis-eklentileri.html
+repository=https://github.com/georehber/qgis-web-app
+tracker=https://github.com/georehber/qgis-web-app/issues
+tags=web, web map, app builder, dashboard, website, maplibre, github pages, publish, popup, template, turkey
+category=Web
+icon=resources/icons/icon.svg
+experimental=False
+deprecated=False
+changelog=1.0.2 - Fixes a crash when QGIS closes or the plugin is unloaded, map themes saved after opening a project are noticed, Unpublish can be clicked, new publishing progress screen, reminder to look at the QGIS window when connecting GitHub.
+ 1.0.1 - Qt6 enum names for symbol properties.
+ 1.0.0 - First release: browser editor with 33 widgets, thirteen templates, several pages with menu, header and footer, separate layouts for desktop, tablet and phone, twelve pop-up designs, own widget library, .geoapp files, publishing to GitHub Pages or ZIP, English and Turkish.
