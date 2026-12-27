@@ -1,0 +1,15 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{font:14px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow:hidden}
+#kok{height:100%;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+.ik{display:inline-flex;flex:none}
+.ik svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,h3,h4,p{margin:0}
+#bld{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:200}
+.bld{background:#1b1f26;color:#fff;padding:9px 16px;border-radius:8px;box-shadow:0 6px 24px rgb(10 20 40/.3)}
+.sht{padding:40px 20px;text-align:center}
